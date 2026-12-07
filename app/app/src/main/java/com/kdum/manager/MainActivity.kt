@@ -59,7 +59,7 @@ class MainActivity : Activity() {
         })
         catalogUrl = EditText(this).apply {
             hint = "https://your-host/catalog.json"
-            singleLine = true
+            setSingleLine(true)
         }
         content.addView(catalogUrl)
         content.addView(button("Load online catalog") { loadCatalog() })
