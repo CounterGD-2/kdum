@@ -14,4 +14,15 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
+
+    // Keep Java bytecode target aligned with Kotlin's JVM target.
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+// Use the same JDK/JVM target for Kotlin compilation.
+kotlin {
+    jvmToolchain(17)
 }
