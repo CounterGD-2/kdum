@@ -24,12 +24,12 @@ The first version intentionally does not:
 
 ## Build the APK
 
-Open `app/` in Android Studio with JDK 17 and Android SDK 35 installed, then build the `debug` variant.
+Open `app/` (the Gradle root containing `settings.gradle.kts`) in Android Studio with JDK 17 and Android SDK 35 installed, then build the `debug` variant.
 
-Alternatively, from `app/`:
+Alternatively, from the repository root:
 
 ```sh
-gradle assembleDebug
+gradle -p app assembleDebug
 ```
 
 Output: `app/app/build/outputs/apk/debug/app-debug.apk`
@@ -74,3 +74,19 @@ The repository includes `.github/workflows/android.yml`.
 4. Download the artifact from the completed workflow run.
 
 The workflow runs on pushes to `main`/`master`, pull requests targeting those branches, version tags (`v*`), and manual `workflow_dispatch`. It uses JDK 17, Android SDK setup, and Gradle 8.9. This is a debug APK; a signed release build should be configured separately before public distribution.
+
+
+### GitHub Actions SDK setup fix
+
+The workflow uses `android-actions/setup-android@v4` and explicitly requests only
+`platform-tools`. It then installs `platforms;android-35` and `build-tools;35.0.0`
+with `sdkmanager`. This avoids the retired Android SDK `tools` package that caused
+older setup-android workflows to fail.
+
+
+### Gradle project layout fix
+
+The Android application module is `app/app/`, included by `app/settings.gradle.kts`.
+The root `app/build.gradle.kts` now declares plugin versions with `apply false`;
+the module's own `app/app/build.gradle.kts` applies the Android and Kotlin plugins.
+The GitHub Actions command `gradle -p app assembleDebug` builds that module.
