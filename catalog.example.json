@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "images": [
+    {
+      "id": "example-arm64-gsi",
+      "name": "Example ARM64 GSI (replace this entry)",
+      "android_version": "16",
+      "architecture": "arm64",
+      "format": "raw.gz",
+      "uri": "https://example.org/path/to/system.raw.gz",
+      "system_size": 3221225472,
+      "userdata_size": 8589934592,
+      "sha256": "REPLACE_WITH_64_HEX_SHA256",
+      "notes": "Placeholder only; not a real downloadable image."
+    }
+  ]
+}

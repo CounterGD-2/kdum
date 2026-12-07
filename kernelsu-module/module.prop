@@ -1,0 +1,6 @@
+id=kdum_companion
+name=KDUM Companion
+version=0.1.0
+versionCode=1
+author=KDUM Project
+description=Read-only DSU capability diagnostics for KDUM. Does not modify partitions or boot settings.
